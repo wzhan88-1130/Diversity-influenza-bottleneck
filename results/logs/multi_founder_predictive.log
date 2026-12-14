@@ -1,0 +1,14 @@
+$ python -m scripts.multi_founder_predictive
+
+m = 1 done
+m = 2 done
+m = 5 done
+m = 20 done
+m = 100 done
+  m  baseline  below_threshold  D_median_twelve  D_min_twelve  D_max_twelve  pred_median  below  within  above  below_nonE1  within_nonE1  above_nonE1                                     above_animals      within_animals
+  1   0.24419               12          0.00986       0.00046       0.14815      0.18090      9       4     10            3             4            9 GP16 GP25 GP27 GP28 GP29 GP30 GP31 GP32 GP40 GP44 GP36 GP38 GP46 GP48
+  2   0.42875               15          0.00464       0.00023       0.03740      0.31501     12       2      9            6             2            8      GP16 GP27 GP28 GP29 GP30 GP31 GP32 GP40 GP44           GP25 GP48
+  5   0.75336               16          0.00179       0.00009       0.01179      0.56232     15       0      8            9             0            7           GP16 GP27 GP29 GP30 GP31 GP32 GP40 GP44                    
+ 20   0.99630               17          0.00044       0.00002       0.00268      0.86271     17       0      6           10             0            6                     GP29 GP30 GP31 GP32 GP40 GP44                    
+100   1.00000               17          0.00009       0.00001       0.00052      0.97151     17       0      6           10             0            6                     GP29 GP30 GP31 GP32 GP40 GP44                    
+wrote results/multi_founder_predictive.csv and results/multi_founder_summary.csv

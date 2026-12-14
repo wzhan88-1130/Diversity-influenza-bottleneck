@@ -190,6 +190,29 @@ from scipy.integrate import cumulative_trapezoid
 from scipy.interpolate import PchipInterpolator
 
 
+def _eval_piece(piece, t):
+    """
+    Evaluate one method-of-steps piece at time t.
+
+    Piece k is built on linspace(k*TL, (k+1)*TL) and its interpolator uses
+    extrapolate=False, so a time one rounding error beyond an interval
+    boundary would come back as NaN. The recursion asks for grid - TL, and in
+    binary floating point (k+2)*TL - TL need not equal (k+1)*TL exactly, so
+    such a time does occur for eclipse periods that are not exactly
+    representable. A time within `tol` of the piece is snapped to the
+    boundary. Anything further outside is a genuine indexing error and raises,
+    rather than silently returning NaN.
+    """
+    lo = float(piece["grid"][0])
+    hi = float(piece["grid"][-1])
+    tol = 1e-9 * max(1.0, abs(hi))
+    if t < lo - tol or t > hi + tol:
+        raise ValueError(
+            f"t={t!r} lies outside piece [{lo!r}, {hi!r}] by more than {tol:g}."
+        )
+    return float(piece["interp"](min(max(t, lo), hi)))
+
+
 def build_G_eq_all_steps_evaluator(
     x,
     t_max,
@@ -252,7 +275,7 @@ def build_G_eq_all_steps_evaluator(
                     raise RuntimeError("No interval pieces have been built yet.")
                 k = int(np.floor((tt - 1e-15) / TL))
                 k = min(max(k, 0), len(pieces) - 1)
-                out[i] = float(pieces[k]["interp"](tt))
+                out[i] = _eval_piece(pieces[k], tt)
 
         return out[0] if np.isscalar(t_eval) else out
 
@@ -308,7 +331,7 @@ def build_G_eq_all_steps_evaluator(
                     )
                 k = int(np.floor((min(tt, pieces[-1]["b"] - 1e-15)) / TL))
                 k = min(max(k, 0), len(pieces) - 1)
-                out[i] = float(pieces[k]["interp"](tt))
+                out[i] = _eval_piece(pieces[k], tt)
 
         return out[0] if np.isscalar(t_eval) else out
 

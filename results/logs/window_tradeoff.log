@@ -1,0 +1,50 @@
+$ python -m scripts.window_tradeoff
+
+==============================================================================
+A_true = 1.7   lambda_true = 2.5304   sigma = 0.25 log10
+==============================================================================
+
+1. PRECISION vs window width (pure exponential truth, assay noise)
+ dt (days)   CV of A       central 95% of A  invertible
+       0.5      101%           [0.39, 7.60]        100%
+       1.0       38%           [0.83, 3.47]        100%
+       1.5       25%           [1.05, 2.74]        100%
+       2.0       18%           [1.19, 2.43]        100%
+       3.0       12%           [1.34, 2.15]        100%
+
+  Wider is strictly more precise, the noise term scaling as 1/dt.
+  The dt = 1 row matches Appendix C, which is the agreement check.
+
+2. BIAS vs window width (saturating truth, no assay noise)
+  simulated peak falls on day 2.00
+          window   lam_hat   lam bias    A_hat    A bias
+    day 1 to 1.5     1.880       -26%     1.27      -25%
+    day 1 to 2.0     1.382       -45%     1.02      -40%
+    day 1 to 2.5     0.603       -76%     0.71      -58%
+    day 1 to 3.0    -0.146      -106%     0.50      -71%
+    day 1 to 4.0    -1.102      -144%     0.30      -82%
+
+  Past day 2 the slope turns negative and the estimate collapses.
+
+3. BIAS vs where the true peak falls (window fixed at day 1 to 2)
+ true peak   lam_hat    A_hat    A bias  rises d1-d2
+      1.75     0.749     0.76      -55%         True
+      2.00     1.382     1.02      -40%         True
+      2.25     1.823     1.24      -27%         True
+      2.50     2.109     1.41      -17%         True
+      3.00     2.375     1.59       -7%         True
+
+  Downward at every peak time the data allow, so the direction is
+  robust while the magnitude is not.  A peak before day 1.55 would
+  give a falling titer over the window, which no animal shows.
+
+==============================================================================
+So there is no good window.  Narrowing to half a day leaves a 25%
+bias and sends the CV to 101%.  Widening to two days cuts the CV to
+18% and triples the bias.  Day 1 to day 2 is near the best available
+compromise and is still biased by about 40% at 38% CV.
+==============================================================================
+
+wrote results\window_tradeoff_precision.csv
+wrote results\window_tradeoff_bias.csv
+wrote results\window_tradeoff_peak_day.csv

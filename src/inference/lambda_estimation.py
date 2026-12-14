@@ -1,6 +1,5 @@
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LinearRegression
 
 def detect_outliers_iqr(lambda_df):
 
@@ -65,7 +64,7 @@ def summarize_lambda(lambda_df):
 
     lambda_df = lambda_df[lambda_df["lambda"] > 0].copy()
 
-    print("\nEstimated growth rates (debug table):")
+    print("\nEstimated growth rates:")
     print("animal ID | lambda (day^-1) | doubling time (hours)")
     print("-----------------------------------------------")
 

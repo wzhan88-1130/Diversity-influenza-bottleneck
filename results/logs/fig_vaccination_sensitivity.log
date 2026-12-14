@@ -1,0 +1,26 @@
+$ python notebooks/fig_vaccination_sensitivity.py
+
+baseline: lambda_0 = 2.5257 /day, 1 - q = 0.245522, R_vir = 2.6113
+
+T_L independence of q (q has no T_L; only lambda moves)
+   T_L=0.21 d -> lambda= 2.8424   1-q=0.2455222184
+   T_L=0.25 d -> lambda= 2.5257   1-q=0.2455222184
+   T_L=0.50 d -> lambda= 1.5034   1-q=0.2455222184
+   T_L=1.00 d -> lambda= 0.8385   1-q=0.2455222184
+   T_L=2.00 d -> lambda= 0.4467   1-q=0.2455222184
+
+max |[1-G(0,2)] - [1-q]| over the A, B and C paths: 0.0932
+Eq.(14) reproduces Eq.(7) on the A path to 4.4e-15
+
+parameter change required (%), and 1 - G(0,2) [1 - q in brackets]
+ red % |     dA%     dB%     dC% |                A                B                C
+     0 |    -0.0    -0.0     0.0 |  0.2455 [0.2455]  0.2455 [0.2455]  0.2455 [0.2455]
+    25 |   -24.5   -20.6    45.3 |  0.1832 [0.1825]  0.2277 [0.2275]  0.1624 [0.1624]
+    50 |   -43.2   -37.3    96.1 |  0.1258 [0.1213]  0.1959 [0.1932]  0.0998 [0.0987]
+    75 |   -57.5   -50.8   153.3 |  0.0773 [0.0608]  0.1482 [0.1281]  0.0529 [0.0459]
+   100 |   -68.6   -61.7   218.1 |  0.0421 [0.0000]  0.0932 [0.0000]  0.0227 [0.0000]
+
+T_L path over the supported 6-12 h range: reduction 0-40.5%, 1-G(0,2) 0.2455 -> 0.2363
+
+wrote results\figures\vaccination_sensitivity.png
+wrote results\vaccination_sensitivity.csv

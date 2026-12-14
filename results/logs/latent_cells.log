@@ -1,0 +1,25 @@
+$ python -m scripts.latent_cells
+
+A_label      A  G0_analytic  P_no_free  P_no_free_with_latent  P_true_extinct  share_of_extinct_with_latent  baseline_published  baseline_wider
+     Q1 1.1374      0.83105    0.83082                0.00831         0.82251                       0.01001             0.16895         0.17749
+ Median 1.6964      0.75581    0.75560                0.00799         0.74761                       0.01058             0.24419         0.25239
+     Q3 2.4014      0.67727    0.67731                0.00624         0.67108                       0.00921             0.32273         0.32892
+
+wider-definition ceiling at the median A: 0.2524 (published 0.2442)
+wider-definition floor at D -> 0 (latent cells alone): 0.2358
+ gp   p_obs  D_published  D_wider               note  ratio
+  2 0.00325      0.00082      NaN below latent floor    NaN
+  4 0.00605      0.00154      NaN below latent floor    NaN
+  6 0.01545      0.00407      NaN below latent floor    NaN
+  8 0.00716      0.00183      NaN below latent floor    NaN
+ 10 0.04508      0.01328      NaN below latent floor    NaN
+ 12 0.00182      0.00046      NaN below latent floor    NaN
+ 26 0.02388      0.00648      NaN below latent floor    NaN
+ 34 0.08235      0.02864      NaN below latent floor    NaN
+ 36 0.13531      0.06442      NaN below latent floor    NaN
+ 38 0.11154      0.04544      NaN below latent floor    NaN
+ 42 0.04493      0.01323      NaN below latent floor    NaN
+ 46 0.18776      0.14815      NaN below latent floor    NaN
+
+median D: published 0.00986, wider nan
+wrote results/latent_cells_summary.csv and results/latent_cells_per_animal.csv

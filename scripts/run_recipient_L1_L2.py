@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""
-Section 4.1, Step 2:  Compute L1, L2, p_obs for each recipient animal.
-
-Usage:
-    python scripts/run_recipient_L1_L2.py
-
-Reads:
-    data/pbio.3003352.s007.xlsx   (Holmes et al. supplementary data)
-
-Writes:
-    results/recipient_L1_L2.csv
-"""
+"""Calculate effective diversity and its contraction ratio by recipient."""
 
 import sys
 from pathlib import Path
@@ -30,7 +19,7 @@ OUT_FILE  = PROJECT_ROOT / "results" / "recipient_L1_L2.csv"
 
 
 def main():
-    # ── Load and parse ────────────────────────────────────
+    # Load and parse
     print(f"Loading data from {DATA_FILE} ...")
     div_df = load_diversity_data(DATA_FILE)
 
@@ -40,14 +29,14 @@ def main():
           f"(Inoculated: {n_inoc}, Exposed: {n_expo})")
     print(f"  Experiments: {sorted(div_df['experiment'].unique())}")
 
-    # ── Compute L1, L2, p_obs ─────────────────────────────
+    # Compute L1, L2, p_obs
     result = compute_L1_L2(div_df)
     print(f"\n  Recipients with >= 2 positive days: {len(result)}\n")
 
-    # ── Display summary ───────────────────────────────────
+    # Display summary
     summary = summarize_L1_L2(result)
 
-    # ── Save ──────────────────────────────────────────────
+    # Save
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     result.to_csv(OUT_FILE, index=False, float_format='%.6f')
     print(f"\n[Saved to {OUT_FILE}]")

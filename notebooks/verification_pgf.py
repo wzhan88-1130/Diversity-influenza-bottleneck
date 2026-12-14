@@ -1,3 +1,6 @@
+"""Compare three PGF solvers for Supplementary Figure S1."""
+
+import argparse
 import sys
 from pathlib import Path
 
@@ -6,7 +9,6 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.integrate import solve_ivp
-from jitcdde import jitcdde, y, t
 
 from src.models.viral_growth import G_eq_all_steps
 
@@ -104,6 +106,8 @@ def solve_G_jitcdde_pgf(
     We avoid the t=0 PGF jump problem by seeding JiTCDDE with the exact
     first-interval history on [0, TL], then integrating from TL onward.
     """
+    from jitcdde import jitcdde, y, t
+
     mu = A + C
     scalar_input = np.isscalar(t_eval)
     t_eval = np.atleast_1d(np.asarray(t_eval, dtype=float))
@@ -162,81 +166,38 @@ def solve_G_jitcdde_pgf(
     return out[0] if scalar_input else out
 
 
-# -----------------------------
-# parameters
-# -----------------------------
-A = 1.39
-C = 4.8
-B = 10
-TL = 0.25
-x_val = 0.0
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-only", action="store_true",
+                        help="compare the two SciPy-based solvers without drawing Figure S1")
+    args = parser.parse_args()
 
-# Go beyond 2*TL to show the new recursive function really works for any t
-t_max = 1.0
-times = np.linspace(0.0, t_max, 1200)
+    A, C, B, TL = 1.39, 4.8, 10, 0.25
+    times = np.linspace(0.0, 1.0, 1200)
+    G_rec = G_eq_all_steps(0.0, times, A, C, TL, B, n_points_per_step=800)
+    G_ivp = solve_G_method_of_steps_ivp(0.0, times, A, C, B, TL)
+    print("Max error (recursive vs solve_ivp) =", np.max(np.abs(G_rec - G_ivp)))
+    if args.check_only:
+        return
 
-# -----------------------------
-# 1) recursive all-steps formula
-# -----------------------------
-G_rec = G_eq_all_steps(
-    x_val,
-    times,
-    A,
-    C,
-    TL,
-    B,
-    n_points_per_step=800,
-)
+    G_jit = solve_G_jitcdde_pgf(0.0, times, A, C, B, TL, n_anchors=160)
+    print("Max error (recursive vs jitcdde) =", np.max(np.abs(G_rec - G_jit)))
 
-# -----------------------------
-# 2) solve_ivp method-of-steps
-# -----------------------------
-G_ivp = solve_G_method_of_steps_ivp(
-    x_val,
-    times,
-    A,
-    C,
-    B,
-    TL,
-)
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.plot(times, G_rec, color="orange", linewidth=2.5, label="Recursive step formula")
+    ax.plot(times, G_ivp, "--", linewidth=2.0, label="Method-of-steps (solve_ivp)")
+    ax.plot(times, G_jit, ":", linewidth=2.2, label="JiTCDDE")
+    ax.set_xlabel("time (days)", fontsize=16)
+    ax.set_ylabel(r"$G(0,t) = p_{0,\mathrm{grow}}(t)$", fontsize=16)
+    ax.set_title("Verification of PGF solution", fontsize=16)
+    ax.legend(fontsize=13)
+    fig.tight_layout()
 
-# -----------------------------
-# 3) JiTCDDE
-# -----------------------------
-G_jit = solve_G_jitcdde_pgf(
-    x_val,
-    times,
-    A,
-    C,
-    B,
-    TL,
-    n_anchors=160,
-)
+    output = Path(__file__).resolve().parents[1] / "results/figures/pgf_verification_3ways.png"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output, dpi=300)
+    plt.close(fig)
 
-# -----------------------------
-# errors
-# -----------------------------
-err_ivp = np.max(np.abs(G_rec - G_ivp))
-err_jit = np.max(np.abs(G_rec - G_jit))
 
-print("Max error (recursive vs solve_ivp) =", err_ivp)
-print("Max error (recursive vs jitcdde)   =", err_jit)
-
-# -----------------------------
-# plot
-# -----------------------------
-plt.figure(figsize=(8, 5))
-plt.plot(times, G_rec, color="orange", linewidth=2.5, label="Recursive step formula")
-plt.plot(times, G_ivp, "--", linewidth=2.0, label="Method-of-steps (solve_ivp)")
-plt.plot(times, G_jit, ":", linewidth=2.2, label="JiTCDDE")
-
-plt.xlabel("time (days)", fontsize=16)
-plt.ylabel(r"$G(0,t) = p_{0,\mathrm{grow}}(t)$", fontsize=16)
-plt.title("Verification of PGF solution", fontsize=16)
-plt.legend(fontsize=13)
-plt.tight_layout()
-
-fig_path = Path("results/figures")
-fig_path.mkdir(parents=True, exist_ok=True)
-plt.savefig(fig_path / "pgf_verification_3ways.png", dpi=300)
-plt.show()
+if __name__ == "__main__":
+    main()

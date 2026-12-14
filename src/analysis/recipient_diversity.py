@@ -17,7 +17,7 @@ import pandas as pd
 from pathlib import Path
 
 
-# ── helpers ────────────────────────────────────────────────
+# helpers
 
 def _parse_sampleID(sid: str):
     """
@@ -30,7 +30,7 @@ def _parse_sampleID(sid: str):
     return int(m.group(1)), int(m.group(2)), int(m.group(3))
 
 
-# ── data loading ──────────────────────────────────────────
+# data loading
 
 def load_diversity_data(excel_path: str | Path) -> pd.DataFrame:
     """
@@ -45,7 +45,7 @@ def load_diversity_data(excel_path: str | Path) -> pd.DataFrame:
     """
     excel_path = Path(excel_path)
 
-    # ---- Shannon diversity (SupFig_3ABC) ----
+    # Shannon diversity (SupFig_3ABC)
     div = pd.read_excel(excel_path, sheet_name='SupFig_3ABC')
     records = []
     for _, row in div.iterrows():
@@ -67,7 +67,7 @@ def load_diversity_data(excel_path: str | Path) -> pd.DataFrame:
         })
     div_df = pd.DataFrame(records)
 
-    # ---- Animal metadata (SupFig_1B) ----
+    # Animal metadata (SupFig_1B)
     meta = pd.read_excel(excel_path, sheet_name='SupFig_1B')
     # Build a lookup: (experiment, gp) -> type
     type_map = (
@@ -95,7 +95,7 @@ def load_diversity_data(excel_path: str | Path) -> pd.DataFrame:
     return div_df.sort_values(['experiment', 'gp', 'day']).reset_index(drop=True)
 
 
-# ── core computation ──────────────────────────────────────
+# core computation
 
 def compute_L1_L2(div_df: pd.DataFrame) -> pd.DataFrame:
     """
@@ -181,7 +181,7 @@ def compute_L1_L2(div_df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-# ── display / summary ─────────────────────────────────────
+# display / summary
 
 def summarize_L1_L2(result_df: pd.DataFrame) -> dict:
     """
@@ -240,12 +240,22 @@ def summarize_L1_L2(result_df: pd.DataFrame) -> dict:
     # Overall
     overall = {
         'n':            len(df),
+        'L1_median':    float(df['L1'].median()),
+        'L1_IQR':       (float(df['L1'].quantile(0.25)),
+                         float(df['L1'].quantile(0.75))),
+        'L2_median':    float(df['L2'].median()),
+        'L2_IQR':       (float(df['L2'].quantile(0.25)),
+                         float(df['L2'].quantile(0.75))),
         'p_obs_median': float(df['p_obs'].median()),
         'p_obs_IQR':    (float(df['p_obs'].quantile(0.25)),
                          float(df['p_obs'].quantile(0.75))),
     }
     summary['all'] = overall
     print(f"\n  All recipients (n={overall['n']}):")
+    print(f"    L1:    median = {overall['L1_median']:.1f},  "
+          f"IQR = [{overall['L1_IQR'][0]:.1f}, {overall['L1_IQR'][1]:.1f}]")
+    print(f"    L2:    median = {overall['L2_median']:.1f},  "
+          f"IQR = [{overall['L2_IQR'][0]:.1f}, {overall['L2_IQR'][1]:.1f}]")
     print(f"    p_obs: median = {overall['p_obs_median']:.4f},  "
           f"IQR = [{overall['p_obs_IQR'][0]:.4f}, {overall['p_obs_IQR'][1]:.4f}]")
 

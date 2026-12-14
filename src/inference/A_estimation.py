@@ -45,10 +45,10 @@ def lambda_quantiles(lambda_df: pd.DataFrame) -> dict:
 def summarize_A(A_df: pd.DataFrame) -> dict:
     """
     Robust summary of A distribution (median + IQR).
-    Also prints debugging table: animal ID | A
+    Also prints per-animal estimates: animal ID | A
     """
 
-    print("\nEstimated infection rates A (debug table):")
+    print("\nEstimated infection rates A:")
     print("animal ID | A (day^-1)")
     print("-----------------------")
 
@@ -67,4 +67,3 @@ def summarize_A(A_df: pd.DataFrame) -> dict:
         "iqr": float(q3 - q1),
         "n": int(len(A_df))
     }
-

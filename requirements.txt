@@ -1,15 +1,5 @@
-# Exact package versions used to generate the figures and tables in the
-# manuscript. Other recent versions are likely to work too; these are the
-# tested ones.
-
 numpy==2.4.2
 pandas==3.0.1
 scipy==1.17.0
 matplotlib==3.10.8
-scikit-learn==1.8.0
 openpyxl==3.1.5
-
-# jitcdde is used only by notebooks/verfication_pgf.py (the Appendix A
-# three-solver verification figure). The main pipeline does not require
-# it and skips loading it.
-jitcdde==1.8.3

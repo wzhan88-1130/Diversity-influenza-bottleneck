@@ -1,0 +1,25 @@
+{
+  "outcome": "Probability of no free virions at time t",
+  "solver": "src.models.viral_growth.G_eq_all_steps",
+  "n_points_per_step": 600,
+  "B": 10,
+  "C_per_day": 4.8,
+  "T_L_days": 0.25,
+  "A_per_day": {
+    "Q1": 1.1373940865613634,
+    "Median": 1.6964397112043428,
+    "Q3": 2.401361268190292
+  },
+  "A_source": "notebooks/table1_G02.py",
+  "G_0_2": {
+    "Q1": 0.8416555884147846,
+    "Median": 0.7545183799987227,
+    "Q3": 0.6729200474900355
+  },
+  "source_table_G_0_2": {
+    "Q1": 0.841656,
+    "Median": 0.754518,
+    "Q3": 0.67292
+  },
+  "maximum_endpoint_error": 4.115852153541155e-07
+}

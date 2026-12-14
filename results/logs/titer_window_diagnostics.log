@@ -1,0 +1,49 @@
+$ python -m scripts.titer_window_diagnostics
+
+==============================================================================
+1. Where does the titer peak?
+==============================================================================
+  peak on day 2: 23 of 24 animals
+  peak on day 3: 1 of 24 animals
+  animals still rising past day 2: 1 of 24
+
+  So days 1 and 2 bracket the only rising interval, and a third
+  point on the exponential phase does not exist in these data.
+
+==============================================================================
+2. Does lambda track the sampling time rather than the growth rate?
+==============================================================================
+  corr(lambda, day-1 titer)  r = -0.618   p = 0.0013   R^2 = 0.38
+  corr(lambda, day-2 titer)  r = +0.735   p = 4.4e-05   R^2 = 0.54
+
+  day-1 log10 titer      mean   5.70   sd  0.59   range  4.08 to  6.85
+  day-2 log10 titer      mean   6.95   sd  0.69   range  5.74 to  8.88
+  lambda (per day)       mean   2.89   sd  2.01   range  0.07 to  9.53
+
+  Extremes, sorted by lambda:
+ animal    d1    d2  lambda
+     35 6.415 6.447   0.074
+     33 6.423 6.580   0.360
+     20 5.477 8.204   6.279
+     24 4.740 8.881   9.534
+
+  The two slowest animals have the two highest day-1 titers, which
+  is what being sampled at the peak looks like, not slow growth.
+
+==============================================================================
+3. How much of that correlation is assay error alone?
+==============================================================================
+ sigma  artifact share  null r (median)        null 95% of r  null sd(lambda)
+  0.15              7%            -0.18       [-0.54, +0.24]             0.48
+  0.25             20%            -0.30       [-0.63, +0.11]             0.81
+  0.35             38%            -0.42       [-0.71, -0.02]             1.13
+
+  observed r = -0.62, observed sd(lambda) = 2.01 per day
+  at the central sigma = 0.25, null reps at or below the observed r: 3.2%
+
+  Assay error supplies part of the correlation but cannot supply all
+  of it, and it underpredicts the lambda spread badly.  What is left
+  after the artifact is removed is the part claim 2 rests on.
+
+wrote results\titer_window_diagnostics.csv
+wrote results\titer_window_noise_artifact.csv

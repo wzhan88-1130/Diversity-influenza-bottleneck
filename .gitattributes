@@ -1,0 +1,14 @@
+# Keep line endings the same on every system, so that regenerated tables and
+# logs compare cleanly with the stored ones.
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.log text eol=lf
+*.yml text eol=lf
+*.cff text eol=lf
+*.png binary
+*.pdf binary
+*.xlsx binary

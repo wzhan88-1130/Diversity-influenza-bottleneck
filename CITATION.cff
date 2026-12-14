@@ -1,28 +1,18 @@
-# This CITATION.cff file tells GitHub, Zenodo, and citation tools how to
-# format a citation to this software archive. Fill in the bracketed fields
-# (ORCID, affiliation, etc.) before pushing to GitHub. Required by GitHub
-# in CFF v1.2.0; reference: https://citation-file-format.github.io/
 
 cff-version: 1.2.0
-message: "If you use this code, please cite the accompanying preprint and this software archive."
-title: "A_PaperOne: code accompanying 'Maintenance of viral diversity through influenza transmission bottlenecks'"
-version: 1.0.0
-date-released: 2026-06-24
+message: "If you use this code, please cite the accompanying article and this software archive."
+title: "Code accompanying 'Maintenance of viral diversity through transmission bottlenecks: a within-host branching-process model'"
+version: 2.0.0
+date-released: 2026-12-10
 license: MIT
 type: software
 authors:
   - given-names: Wenjing
     family-names: Zhang
-    # orcid: "https://orcid.org/0000-0000-0000-0000"   # <-- fill in
-    # affiliation: "Texas Tech University"            # <-- confirm
   - given-names: Leif
     family-names: Ellingson
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
-    # affiliation: "Texas Tech University"
   - given-names: Lisa
     family-names: Bono
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
-    # affiliation: ""
 preferred-citation:
   type: article
   title: "Maintenance of viral diversity through influenza transmission bottlenecks: a within-host branching-process model"
@@ -35,4 +25,3 @@ preferred-citation:
       family-names: Bono
   year: 2026
   journal: bioRxiv
-  # doi: "10.1101/2026.XX.XX.XXXXXX"   # <-- fill in after bioRxiv assigns one

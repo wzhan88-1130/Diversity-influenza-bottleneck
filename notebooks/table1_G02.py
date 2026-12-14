@@ -32,7 +32,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from src.models.viral_growth import G_eq_all_steps
 
 
-# -- Parameters --------------------------------------------------
+# Parameters
 B = 10
 C = 4.8
 TL = 0.25
@@ -57,14 +57,14 @@ MC_SEED = 12345
 MC_CAP = 50
 
 
-# -- q from the fixed-point equation -----------------------------
+# q from the fixed-point equation
 def q_ultimate(A):
     """Smallest root of A q^B - (A+C) q + C = 0 in (0, 1)."""
     mu = A + C
     return brentq(lambda q: A * q**B - mu * q + C, 1e-12, 1 - 1e-12)
 
 
-# -- Monte Carlo extinction probability --------------------------
+# Monte Carlo extinction probability
 def mc_extinction_prob(A, B, C, n_sim=N_SIM, cap=MC_CAP, rng=None):
     """
     Simulate the lineage as a Bienayme-Galton-Watson process with the
@@ -91,7 +91,7 @@ def mc_extinction_prob(A, B, C, n_sim=N_SIM, cap=MC_CAP, rng=None):
     return extinct / n_sim
 
 
-# -- Reproduce the table -----------------------------------------
+# Reproduce the table
 print(f"Reproducing tab:q_vs_G02")
 print(f"Monte Carlo: {N_SIM:,} simulations, seed = {MC_SEED}\n")
 print(f"{'Quantile':<10} {'A':>8} {'q':>12} {'q_MC':>12} "

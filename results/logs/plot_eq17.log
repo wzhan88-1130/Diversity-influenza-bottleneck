@@ -1,0 +1,16 @@
+$ python eq17_python_code/plot_eq17.py
+
+Numerical checks passed
+t = 2 day(s), lambda_0 = 2.525675969 per day
+E[N(t)] = 48.023 per founder, so the survival-to-abundance crossover is near D_hat = 0.0208
+per-animal estimates (n = 12): 0.00046 to 0.1482, median 0.0099
+Computed A path
+Computed B path
+Computed C path
+Computed T_L path
+
+Baseline kinetics at t = 2 day(s):
+   D_hat = 1       P = 0.245477
+   D_hat = 0.1     P = 0.240700
+   D_hat = 0.01    P = 0.177607
+   D_hat = 0.001   P = 0.041529

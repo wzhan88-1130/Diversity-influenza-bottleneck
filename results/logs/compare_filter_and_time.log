@@ -1,0 +1,21 @@
+$ python eq17_python_code/compare_filter_and_time.py
+
+Growth rate = 1.262837984 per day, a 50% reduction from baseline
+
+  t = 1 day(s)   mean free virions per founder: A 1.301, B 1.230, C 0.933
+       D_hat        A path        B path        C path       B/A
+           1   0.143345242   0.206212133   0.104612173    1.4386  B ahead
+         0.1   0.072869699   0.084244552   0.053393782    1.1561  B ahead
+        0.01   0.012085901   0.011778023   0.008708365    0.9745  A ahead
+       0.001   0.001290786   0.001224994   0.000926689    0.9490  A ahead
+  D_hat -> 0                                              0.9461   the ratio of mean abundances
+
+  t = 2 day(s)   mean free virions per founder: A 4.536, B 4.254, C 3.029
+       D_hat        A path        B path        C path       B/A
+           1   0.125757357   0.195933157   0.099829378    1.5580  B ahead
+         0.1   0.103981910   0.145460515   0.079681702    1.3989  B ahead
+        0.01   0.034465558   0.036036336   0.023979659    1.0456  B ahead
+       0.001   0.004398852   0.004179431   0.002952407    0.9501  A ahead
+  D_hat -> 0                                              0.9379   the ratio of mean abundances
+
+Saved eq17_python_code\results\filter_and_time_comparison.csv

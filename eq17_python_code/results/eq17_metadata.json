@@ -1,0 +1,49 @@
+{
+  "time_days": 2.0,
+  "D_hat": [
+    1.0,
+    0.1,
+    0.01,
+    0.001
+  ],
+  "lambda_baseline": 2.525675968985679,
+  "baseline_representation": [
+    0.24547685692375146,
+    0.24069953739095307,
+    0.17760662384259196,
+    0.04152939171894409
+  ],
+  "mean_free_virions_at_readout": 48.02281851706849,
+  "abundance_crossover_D_hat": 0.020823434168999795,
+  "estimated_filter_range": {
+    "n": 12,
+    "min": 0.000459,
+    "max": 0.148151,
+    "median": 0.0098555
+  },
+  "equation": "1 - G(1 - D_hat, t)",
+  "horizontal_axis": "100 * (1 - lambda/lambda_0)",
+  "panel_parameters": [
+    "A",
+    "B",
+    "C",
+    "T_L"
+  ],
+  "validation": {
+    "checks_passed": true,
+    "readouts_checked_days": [
+      1.0,
+      2.0
+    ],
+    "lambda_baseline": 2.525675968985679,
+    "max_preburst_error": 0.0,
+    "max_second_interval_error": 1.649319569807517e-12,
+    "max_tolerance_difference": 1.4424947347713157e-11,
+    "max_characteristic_residual": 1.7763568394002505e-15,
+    "first_moment_relative_error": 3.957190131131938e-10,
+    "growth_only_representation_at_readout": 0.24547685692258153,
+    "mean_free_virions_at_readout": 48.02281851706849,
+    "minimum_critical_representation": 0.010713636866294186
+  },
+  "note": "The continuous B path is an effective-burst approximation."
+}

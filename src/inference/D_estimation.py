@@ -39,7 +39,7 @@ from scipy.optimize import brentq
 from src.models.viral_growth import G_eq_all_steps
 
 
-# ── core functions ────────────────────────────────────────
+# core functions
 
 def growth_only_survival(delta_t, A, C, TL, B, **kw):
     """
@@ -111,7 +111,7 @@ def solve_D(p_obs, delta_t, A, C, TL, B, tol=1e-12, **kw):
     return D_hat, True, baseline
 
 
-# ── batch computation ─────────────────────────────────────
+# batch computation
 
 def compute_D_for_recipients(
     L1_L2_df: pd.DataFrame,
@@ -188,7 +188,7 @@ def compute_D_for_recipients(
     return pd.DataFrame(rows)
 
 
-# ── display ───────────────────────────────────────────────
+# display
 
 def summarize_D_results(D_df: pd.DataFrame, A_values: dict) -> dict:
     """Print and return summary of D-hat estimates."""

@@ -1,0 +1,5 @@
+$ python -m scripts.plot_no_free_virions_quantiles
+
+Q1 G(0,2) = 0.841655588415, absolute table error = 4.12e-07
+Median G(0,2) = 0.754518379999, absolute table error = 3.8e-07
+Q3 G(0,2) = 0.672920047490, absolute table error = 4.75e-08

@@ -1,0 +1,56 @@
+$ python -m scripts.filter_covariates
+
+n = 23 recipients (GP14 excluded)
+
+==============================================================================
+1. descriptives
+==============================================================================
+            n   L1_median  p_obs_median  filter_needed
+experiment                                            
+1           7  809.648336      0.007155            6.0
+2           8   99.755022      0.860020            1.0
+3           8   42.455861      0.161533            5.0
+
+          n   L1_median  p_obs_median  filter_needed
+route                                               
+Aerosol  11  100.765900      0.250975            5.0
+Direct   12   99.448563      0.123423            7.0
+
+==============================================================================
+2. is founding diversity confounded with experiment?
+==============================================================================
+  variance in log L1 explained by experiment alone: 77.4%
+  one-way ANOVA: F = 34.3, p = 3.4e-07
+  (if this is high, dose and batch cannot be separated by design)
+
+==============================================================================
+3. does surviving diversity scale with founding diversity?
+   slope of 1 means proportional, below 1 means density dependent
+==============================================================================
+     term   coef    se      t     p   lo95  hi95
+intercept  4.884 1.326  3.683 0.001  2.127 7.642
+   log L1 -0.405 0.261 -1.548 0.136 -0.948 0.139
+
+  R^2 = 0.102
+  test slope = 1:  t = -5.37, p = 0.000
+  is 1 inside the 95% interval? NO
+
+==============================================================================
+4. contraction against route and experiment
+==============================================================================
+             term   coef    se      t     p   lo95   hi95
+        intercept -4.086 0.705 -5.798 0.000 -5.561 -2.611
+Direct vs Aerosol -0.256 0.659 -0.388 0.703 -1.635  1.124
+         E2 vs E1  3.500 0.817  4.284 0.000  1.790  5.209
+         E3 vs E1  2.684 0.817  3.285 0.004  0.974  4.394
+
+  R^2 = 0.515   (on log contraction ratio)
+
+==============================================================================
+5. power
+==============================================================================
+  n = 23, with 12 direct and 11 aerosol
+  simple regression: smallest R^2 detectable at 80% power is roughly 0.08
+  route plus experiment: smallest R^2 detectable at 80% power is roughly 0.21
+
+wrote results/filter_covariates.csv

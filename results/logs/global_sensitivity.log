@@ -1,0 +1,87 @@
+$ python -m scripts.global_sensitivity
+
+==========================================================================
+GP2   p_obs = 0.0033   lambda = 2.044 /day
+==========================================================================
+  draws violating stability (lambda >= ln B / T_L): 0.0%
+  draws too close to that boundary to solve:        0.0%
+  usable draws:                                     100.0%
+  classified as needing a filter:       100.0% of feasible draws
+  D-hat across draws: median 0.00019, 90% range 0.00005 to 0.00124 (26-fold)
+
+  PRCC with log D-hat:
+parameter   PRCC     p
+        B -0.092 0.041
+        C  0.368 0.000
+      T_L  0.571 0.000
+        m -0.819 0.000
+   lambda -0.810 0.000
+
+==========================================================================
+GP26   p_obs = 0.0239   lambda = 4.382 /day
+==========================================================================
+  draws violating stability (lambda >= ln B / T_L): 7.0%
+  draws too close to that boundary to solve:        5.0%
+  usable draws:                                     88.0%
+  classified as needing a filter:       100.0% of feasible draws
+  D-hat across draws: median 0.00025, 90% range 0.00005 to 0.00316 (67-fold)
+
+  PRCC with log D-hat:
+parameter   PRCC     p
+        B -0.411 0.000
+        C  0.235 0.000
+      T_L  0.387 0.000
+        m -0.691 0.000
+   lambda -0.561 0.000
+
+==========================================================================
+GP38   p_obs = 0.1115   lambda = 3.168 /day
+==========================================================================
+  draws violating stability (lambda >= ln B / T_L): 1.2%
+  draws too close to that boundary to solve:        1.0%
+  usable draws:                                     97.8%
+  classified as needing a filter:       99.4% of feasible draws
+  D-hat across draws: median 0.00268, 90% range 0.00055 to 0.02847 (51-fold)
+
+  PRCC with log D-hat:
+parameter   PRCC     p
+        B -0.217 0.000
+        C  0.250 0.000
+      T_L  0.449 0.000
+        m -0.781 0.000
+   lambda -0.764 0.000
+
+  PRCC with needing a filter:
+parameter   PRCC     p
+        B  0.072 0.112
+        C -0.040 0.382
+      T_L -0.098 0.030
+        m  0.130 0.004
+   lambda -0.073 0.108
+
+==========================================================================
+GP46   p_obs = 0.1878   lambda = 2.303 /day
+==========================================================================
+  draws violating stability (lambda >= ln B / T_L): 0.2%
+  draws too close to that boundary to solve:        0.2%
+  usable draws:                                     99.6%
+  classified as needing a filter:       99.2% of feasible draws
+  D-hat across draws: median 0.01001, 90% range 0.00206 to 0.11319 (55-fold)
+
+  PRCC with log D-hat:
+parameter   PRCC     p
+        B -0.118 0.009
+        C  0.247 0.000
+      T_L  0.511 0.000
+        m -0.837 0.000
+   lambda -0.827 0.000
+
+  PRCC with needing a filter:
+parameter   PRCC     p
+        B -0.031 0.493
+        C -0.061 0.174
+      T_L -0.040 0.378
+        m  0.148 0.001
+   lambda  0.069 0.124
+
+wrote results/global_sensitivity.csv

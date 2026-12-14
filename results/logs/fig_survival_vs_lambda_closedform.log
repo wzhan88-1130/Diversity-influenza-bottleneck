@@ -1,0 +1,8 @@
+$ python notebooks/fig_survival_vs_lambda_closedform.py
+
+lambda_crit    = 9.2103 day^-1
+lambda range   = 0.0741 to 6.2791 day^-1
+survival range = 0.007194 to 0.681049
+survival ratio = 94.7x
+
+Saved to results\figures\survival_vs_lambda.png

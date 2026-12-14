@@ -1,0 +1,6 @@
+$ python -m scripts.plot_donor_estimates_by_animal
+
+donors 24, with A 23
+median lambda 2.5530; A quartiles 1.1374, 1.6964, 2.4014
+limit ln(B)/T_L 9.2103
+wrote results\figures\donor_estimates_by_animal.pdf

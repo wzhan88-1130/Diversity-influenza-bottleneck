@@ -1,0 +1,86 @@
+$ python -m scripts.growth_only_predictive
+
+22 per-animal A values for the ensemble, range 0.553 to 10.250
+GP02 done
+GP04 done
+GP06 done
+GP08 done
+GP10 done
+GP12 done
+GP16 done
+GP25 done
+GP26 done
+GP27 done
+GP28 done
+GP29 done
+GP30 done
+GP31 done
+GP32 done
+GP34 done
+GP36 done
+GP38 done
+GP40 done
+GP42 done
+GP44 done
+GP46 done
+GP48 done
+
+baselines 1 - G(0,1): {'Q1': 0.169, 'Median': 0.2442, 'Q3': 0.3227}
+ experiment  gp        L1  p_obs              heuristic  p05_Median  p50_Median  p95_Median  p_low_Median  p_low_holm_Median  p_high_Median outcome_Median  p05_ensemble  p95_ensemble  p_low_ensemble  p_low_holm_ensemble  p_high_ensemble outcome_ensemble
+          1   2  774.6412 0.0033          filter_needed      0.1585      0.1788      0.1993        0.0000             0.0000         1.0000          below        0.0623        0.4961          0.0000               0.0000           1.0000            below
+          1   4  809.6483 0.0061          filter_needed      0.1588      0.1785      0.1988        0.0000             0.0000         1.0000          below        0.0630        0.4935          0.0000               0.0000           1.0000            below
+          1   6  441.8631 0.0155          filter_needed      0.1523      0.1784      0.2057        0.0000             0.0000         1.0000          below        0.0633        0.5038          0.0000               0.0000           1.0000            below
+          1   8  814.8467 0.0072          filter_needed      0.1589      0.1787      0.1988        0.0000             0.0000         1.0000          below        0.0629        0.4937          0.0000               0.0000           1.0000            below
+          1  10  843.3651 0.0451          filter_needed      0.1596      0.1785      0.1985        0.0000             0.0000         1.0000          below        0.0626        0.4920          0.0014               0.0232           0.9986            below
+          1  12 1035.2518 0.0018          filter_needed      0.1615      0.1787      0.1965        0.0000             0.0000         1.0000          below        0.0627        0.4941          0.0000               0.0000           1.0000            below
+          1  16  139.9101 0.7609 growth_only_sufficient      0.1338      0.1797      0.2294        1.0000             1.0000         0.0000          above        0.0635        0.5214          1.0000               1.0000           0.0000            above
+          2  25  112.9788 0.3746 growth_only_sufficient      0.1292      0.1802      0.2354        1.0000             1.0000         0.0000          above        0.0636        0.5301          0.8924               1.0000           0.1076           within
+          2  26   99.1665 0.0239          filter_needed      0.1265      0.1804      0.2390        0.0000             0.0000         1.0000          below        0.0621        0.5315          0.0010               0.0180           0.9990            below
+          2  27   91.2132 0.6559 growth_only_sufficient      0.1236      0.1799      0.2412        1.0000             1.0000         0.0000          above        0.0639        0.5330          0.9890               1.0000           0.0110            above
+          2  28  100.3436 0.3966 growth_only_sufficient      0.1251      0.1799      0.2384        1.0000             1.0000         0.0000          above        0.0632        0.5253          0.9001               1.0000           0.0999           within
+          2  29   86.9036 1.0929         no_contraction      0.1227      0.1805      0.2431        1.0000             1.0000         0.0000          above        0.0620        0.5298          1.0000               1.0000           0.0000            above
+          2  30  100.7659 1.0642         no_contraction      0.1276      0.1797      0.2374        1.0000             1.0000         0.0000          above        0.0626        0.5250          1.0000               1.0000           0.0000            above
+          2  31  107.6839 1.1094         no_contraction      0.1288      0.1803      0.2367        1.0000             1.0000         0.0000          above        0.0606        0.5232          1.0000               1.0000           0.0000            above
+          2  32   85.3534 1.0975         no_contraction      0.1218      0.1793      0.2430        1.0000             1.0000         0.0000          above        0.0623        0.5310          1.0000               1.0000           0.0000            above
+          3  34   48.3758 0.0823          filter_needed      0.1051      0.1826      0.2669        0.0113             0.1695         0.9887          below        0.0588        0.5324          0.1143               1.0000           0.8857           within
+          3  36   33.7912 0.1353          filter_needed      0.0951      0.1827      0.2868        0.2001             1.0000         0.7999         within        0.0549        0.5414          0.3201               1.0000           0.6799           within
+          3  38   41.9719 0.1115          filter_needed      0.1008      0.1831      0.2764        0.0783             1.0000         0.9217         within        0.0571        0.5385          0.2271               1.0000           0.7729           within
+          3  40   42.9398 1.6135         no_contraction      0.1023      0.1823      0.2752        1.0000             1.0000         0.0000          above        0.0557        0.5396          1.0000               1.0000           0.0000            above
+          3  42  206.0255 0.0449          filter_needed      0.1408      0.1795      0.2190        0.0000             0.0000         1.0000          below        0.0639        0.5127          0.0105               0.1673           0.9895            below
+          3  44   40.0929 1.1356         no_contraction      0.1012      0.1833      0.2746        1.0000             1.0000         0.0000          above        0.0557        0.5302          1.0000               1.0000           0.0000            above
+          3  46  151.8966 0.1878          filter_needed      0.1365      0.1803      0.2284        0.6070             1.0000         0.3930         within        0.0644        0.5176          0.5597               1.0000           0.4403           within
+          3  48   33.1022 0.2510 growth_only_sufficient      0.0934      0.1835      0.2869        0.8562             1.0000         0.1438         within        0.0564        0.5356          0.7085               1.0000           0.2915           within
+
+Q1: outcome by heuristic class
+outcome_Q1              above  below  within
+heuristic                                   
+filter_needed               1      8       3
+growth_only_sufficient      5      0       0
+no_contraction              6      0       0
+  below after Holm: ['GP02', 'GP04', 'GP06', 'GP08', 'GP10', 'GP12', 'GP26', 'GP42']
+
+Median: outcome by heuristic class
+outcome_Median          above  below  within
+heuristic                                   
+filter_needed               0      9       3
+growth_only_sufficient      4      0       1
+no_contraction              6      0       0
+  below after Holm: ['GP02', 'GP04', 'GP06', 'GP08', 'GP10', 'GP12', 'GP26', 'GP42']
+
+Q3: outcome by heuristic class
+outcome_Q3              above  below  within
+heuristic                                   
+filter_needed               0     12       0
+growth_only_sufficient      4      0       1
+no_contraction              6      0       0
+  below after Holm: ['GP02', 'GP04', 'GP06', 'GP08', 'GP10', 'GP12', 'GP26', 'GP34', 'GP42']
+
+ensemble: outcome by heuristic class
+outcome_ensemble        above  below  within
+heuristic                                   
+filter_needed               0      8       4
+growth_only_sufficient      2      0       3
+no_contraction              6      0       0
+  below after Holm: ['GP02', 'GP04', 'GP06', 'GP08', 'GP10', 'GP12', 'GP26']
+
+wrote results\growth_only_predictive.csv

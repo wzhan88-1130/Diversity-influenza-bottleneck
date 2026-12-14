@@ -1,0 +1,81 @@
+$ python -m scripts.lane_confound
+
+==============================================================================
+1. sequencing depth is matched, so it is not the explanation
+==============================================================================
+          size   median
+lane_num               
+lane1       16  99718.0
+lane2       84  99909.0
+lane3      112  99896.0
+lane4      112  99879.0
+
+==============================================================================
+2. similarity to the inoculum stock, by lane and animal type
+   (Bray-Curtis; lower means more like the inoculum)
+==============================================================================
+          exposed  inoculated
+lane_num                     
+lane1       0.525       0.740
+lane2       0.976       0.837
+lane3       0.942       0.852
+lane4       0.958       0.758
+
+==============================================================================
+3. the most inoculum-like samples in the study
+==============================================================================
+sample_name lane_num type absolute_day  bc_stock
+ E1-GP14-D3    lane1    e           D3     0.347
+ E1-GP12-D3    lane1    e           D3     0.422
+ E1-GP10-D4    lane1    e           D4     0.468
+ E1-GP08-D2    lane1    e           D2     0.523
+ E1-GP02-D2    lane1    e           D2     0.526
+ E1-GP04-D2    lane1    e           D2     0.526
+ E1-GP06-D2    lane1    e           D2     0.558
+ E3-GP41-D2    lane4    i           D2     0.627
+ E1-GP03-D1    lane1    i           D1     0.642
+ E3-GP33-D2    lane4    i           D2     0.646
+
+==============================================================================
+4. for E1 recipients, lane is confounded with sampling day
+==============================================================================
+ recipient  t1    lane  t2    lane        L1        L2     p_obs
+         2   2   lane1   3   lane2     774.6       2.5    0.0033
+         4   2   lane1   3   lane2     809.6       4.9    0.0061
+         6   2   lane1   3   lane2     441.9       6.8    0.0155
+         8   2   lane1   3   lane2     814.8       5.8    0.0072
+        10   4   lane1   5   lane2     843.4      38.0    0.0451
+        12   3   lane1   4   lane2    1035.3       1.9    0.0018
+        14   2   lane2   3   lane1      10.9    1087.7   99.7034
+        16   4   lane1   5   lane2     139.9     106.5    0.7609
+
+  Seven of eight have L1 on lane 1 and L2 on lane 2. GP14 is
+  reversed, and GP14 is the animal reported as an expansion outlier.
+
+==============================================================================
+5. within lane 1, lower viral load goes with greater stock similarity
+==============================================================================
+  corr(log titer, BC to stock) within lane 1: r = +0.493, p = 0.053, n = 16
+  consistent with a low-biomass artefact, though GP16-D4 has the
+  lowest titer on the lane and is the least stock-like, so the
+  pattern is not uniform.
+
+sample_name type absolute_day  logt  bc_stock
+ E1-GP14-D3    e           D3 3.389     0.347
+ E1-GP12-D3    e           D3 2.653     0.422
+ E1-GP10-D4    e           D4 2.301     0.468
+ E1-GP08-D2    e           D2 2.176     0.523
+ E1-GP02-D2    e           D2 3.954     0.526
+ E1-GP04-D2    e           D2 2.176     0.526
+ E1-GP06-D2    e           D2 2.301     0.558
+ E1-GP03-D1    i           D1 5.778     0.642
+ E1-GP05-D1    i           D1 5.653     0.655
+ E1-GP09-D1    i           D1 5.591     0.722
+ E1-GP01-D1    i           D1 5.455     0.736
+ E1-GP07-D1    i           D1 5.447     0.744
+ E1-GP13-D1    i           D1 5.752     0.778
+ E1-GP15-D1    i           D1 5.531     0.825
+ E1-GP11-D1    i           D1 5.623     0.836
+ E1-GP16-D4    e           D4 1.398     0.885
+
+wrote results/lane_confound.csv

@@ -1,0 +1,29 @@
+$ python checks/global_sensitivity_fine_grid.py
+
+== the two solvers at single settings ==
+  A=1.6964 C=4.8 TL=0.25 B=10 x=0.0 : src solver 0.755812  this solver n=300 0.755810  n=3000 0.755810
+  A=1.6964 C=4.8 TL=0.25 B=10 x=0.99: src solver 0.964723  this solver n=300 0.964713  n=3000 0.964713
+  A=3.0    C=6.0 TL=0.25 B=17 x=0.0 : src solver 0.667819  this solver n=300 0.667815  n=3000 0.667815
+  A=0.7    C=2.5 TL=0.25 B=5  x=0.3 : src solver 0.817867  this solver n=300 0.817866  n=3000 0.817866
+  A=3.0    C=6.0 TL=0.4 B=17 x=0.0 : src solver 0.697321  this solver n=300 0.697319  n=3000 0.697316
+  A=0.7    C=2.5 TL=0.21 B=5  x=0.3 : src solver 0.815738  this solver n=300 0.815738  n=3000 0.815738
+  A=12.0   C=7.0 TL=0.33 B=20 x=0.0 : src solver 0.410298  this solver n=300 0.410240  n=3000 0.410219
+
+== GP02  p_obs=0.0033  lambda=2.044  feasible draws 500 of 500 ==
+  this solver, n=300       n=500  median D=0.00018  fold=  30.3   PRCC: m=-0.831  lambda=-0.829  T_L=+0.562  C=+0.320  B=-0.025
+  this solver, n=1200      n=500  median D=0.00018  fold=  30.3   PRCC: m=-0.831  lambda=-0.829  T_L=+0.562  C=+0.320  B=-0.025
+
+== GP26  p_obs=0.0239  lambda=4.382  feasible draws 440 of 500 ==
+  this solver, n=300       n=440  median D=0.00023  fold=  76.7   PRCC: m=-0.712  lambda=-0.604  B=-0.351  T_L=+0.329  C=+0.199
+  this solver, n=1200      n=440  median D=0.00023  fold=  76.7   PRCC: m=-0.712  lambda=-0.604  B=-0.351  T_L=+0.329  C=+0.199
+
+== GP38  p_obs=0.1115  lambda=3.168  feasible draws 489 of 500 ==
+  this solver, n=300       n=486  median D=0.00267  fold=  51.5   PRCC: m=-0.782  lambda=-0.766  T_L=+0.446  C=+0.246  B=-0.212
+  this solver, n=1200      n=486  median D=0.00267  fold=  51.5   PRCC: m=-0.782  lambda=-0.766  T_L=+0.446  C=+0.246  B=-0.212
+
+== GP46  p_obs=0.1878  lambda=2.303  feasible draws 498 of 500 ==
+  this solver, n=300       n=494  median D=0.01000  fold=  55.0   PRCC: m=-0.838  lambda=-0.829  T_L=+0.511  C=+0.247  B=-0.115
+  this solver, n=1200      n=494  median D=0.01000  fold=  55.0   PRCC: m=-0.838  lambda=-0.829  T_L=+0.511  C=+0.246  B=-0.115
+
+fold range of fitted D across the four recipients: 30 to 77
+wrote results/global_sensitivity_fine_grid.csv

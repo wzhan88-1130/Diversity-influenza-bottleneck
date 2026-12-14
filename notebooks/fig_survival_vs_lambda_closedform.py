@@ -29,14 +29,14 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_PATH = PROJECT_ROOT / "results" / "figures" / "survival_vs_lambda.png"
 OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-# -- Parameters --------------------------------------------------
+# Parameters
 B = 10.0       # burst size (PFU per cell)
 C = 4.8        # clearance rate (day^-1)
 T_L = 0.25     # eclipse (latent) period (days)
 
 lam_crit = np.log(B) / T_L   # upper feasibility limit, ~ 9.21 day^-1
 
-# -- Per-animal lambda estimates (stability-filtered, n = 23) ----
+# Per-animal lambda estimates (stability-filtered, n = 23)
 lambda_data = np.array([
     2.0437, 2.5257, 3.3242, 3.2879, 1.8971, 1.4827, 2.9223, 1.7207,
     1.6094, 4.3820, 3.4657, 6.2791, 3.8250, 5.2495, 1.4318, 0.3604,
@@ -44,7 +44,7 @@ lambda_data = np.array([
 ])
 
 
-# -- Closed-form survival map ------------------------------------
+# Closed-form survival map
 def survival_prob(lam):
     """Lineage survival probability 1 - q from the closed-form relation.
 
@@ -64,7 +64,7 @@ def survival_prob(lam):
     return 1.0 - q
 
 
-# -- Evaluate ----------------------------------------------------
+# Evaluate
 lam_curve = np.linspace(0.01, lam_crit - 0.3, 500)
 surv_curve = np.array([survival_prob(l) for l in lam_curve])
 
@@ -76,7 +76,7 @@ print(f"survival range = {surv_data.min():.6f} to {surv_data.max():.6f}")
 print(f"survival ratio = {surv_data.max() / surv_data.min():.1f}x")
 
 
-# -- Plot --------------------------------------------------------
+# Plot
 fig, ax = plt.subplots()
 
 ax.plot(lam_curve, surv_curve, linewidth=2)
